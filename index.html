@@ -27,7 +27,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen py-10 px-4 sm:px-6 antialiased">
 
-    <main class="max-w-2xl mx-auto space-y-10">
+    <main class="max-w-6xl mx-auto space-y-8">
 
         <!-- Tajuk Utama -->
         <header class="text-center space-y-2">
@@ -39,43 +39,46 @@
             </p>
         </header>
 
-        <!-- BAHAGIAN 1: Pilihan Model Kereta (6 Model Popular) -->
-        <section class="space-y-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-sm font-semibold text-slate-700">1. Pilih Model Kereta</h2>
-                <div class="flex items-center gap-3">
-                    <label class="text-xs font-semibold text-slate-600 hover:text-indigo-600 cursor-pointer transition">
-                        Muat Gambar
-                        <input type="file" id="uploadImagesInput" accept="image/*" multiple class="hidden">
-                    </label>
-                    <button type="button" id="btnHargaLain" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
-                        Harga Lain →
-                    </button>
+        <!-- Susun atur bersebelahan untuk Bahagian 1 & 2 di desktop, menegak di HP -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- BAHAGIAN 1: Pilihan Model Kereta (6 Model Popular) -->
+            <section class="lg:col-span-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-semibold text-slate-700">1. Pilih Model Kereta</h2>
+                    <div class="flex items-center gap-3">
+                        <label class="text-xs font-semibold text-slate-600 hover:text-indigo-600 cursor-pointer transition">
+                            Muat Gambar
+                            <input type="file" id="uploadImagesInput" accept="image/*" multiple class="hidden">
+                        </label>
+                        <button type="button" id="btnHargaLain" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
+                            Harga Lain →
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Grid 6 Kad Model -->
-            <div id="modelGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-                <!-- Dijana oleh JavaScript -->
-            </div>
-        </section>
-
-        <!-- BAHAGIAN 2: Borang Kiraan & Keputusan (1 Kad Utama) -->
-        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-7">
-            <h2 class="text-sm font-semibold text-slate-700">2. Butiran & Anggaran Kiraan</h2>
-
-            <!-- Pilihan Varian (Dipaparkan apabila model dipilih) -->
-            <div id="variantSection" class="space-y-2.5">
-                <span class="block text-xs font-semibold text-slate-600">
-                    Pilih Varian <span id="variantModelName" class="text-indigo-600"></span>
-                </span>
-                <div id="variantButtons" class="flex flex-wrap gap-2">
+                <!-- Grid Kad Model -->
+                <div id="modelGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
                     <!-- Dijana oleh JavaScript -->
                 </div>
-            </div>
+            </section>
 
-            <!-- Input -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- BAHAGIAN 2: Borang Kiraan & Keputusan (1 Kad Utama) -->
+            <section class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-7">
+                <h2 class="text-sm font-semibold text-slate-700">2. Butiran & Anggaran Kiraan</h2>
+
+                <!-- Pilihan Varian (Dipaparkan apabila model dipilih) -->
+                <div id="variantSection" class="hidden space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-600">
+                            Pilihan Varian <span id="variantModelName" class="text-indigo-600"></span>
+                        </span>
+                    </div>
+                    <div id="variantButtons" class="flex flex-wrap gap-2">
+                        <!-- Dijana oleh JavaScript -->
+                    </div>
+                </div>
+
                 <!-- Harga Kereta -->
                 <div>
                     <label for="carPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">
@@ -85,28 +88,31 @@
                         class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 font-semibold text-base focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
                 </div>
 
-                <!-- Rebate -->
-                <div>
-                    <label for="rebate" class="block text-xs font-semibold text-slate-600 mb-1.5">
-                        Rebate / Diskaun (RM)
-                    </label>
-                    <input type="number" id="rebate" min="0" step="100" value="0"
-                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 font-semibold text-base focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
-                </div>
-
-                <!-- Deposit -->
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label for="deposit" class="block text-xs font-semibold text-slate-600">
-                            Deposit (RM)
+                <!-- Rebate & Deposit (2 Lajur) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Rebate -->
+                    <div>
+                        <label for="rebate" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                            Rebate / Diskaun (RM)
                         </label>
-                        <button type="button" id="btnDeposit10"
-                            class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
-                            10%
-                        </button>
+                        <input type="number" id="rebate" min="0" step="100" value="0"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 font-semibold text-base focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
                     </div>
-                    <input type="number" id="deposit" min="0" step="100" value="5990"
-                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 font-semibold text-base focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+
+                    <!-- Deposit -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="deposit" class="block text-xs font-semibold text-slate-600">
+                                Deposit (RM) <span id="depositPercentLabel" class="text-slate-400 font-medium">10%</span>
+                            </label>
+                            <button type="button" id="btnDeposit10"
+                                class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+                                10%
+                            </button>
+                        </div>
+                        <input type="number" id="deposit" min="0" step="100" value="5990"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 font-semibold text-base focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                    </div>
                 </div>
 
                 <!-- Kadar Faedah -->
@@ -129,62 +135,6 @@
                         <button type="button" data-years="9" class="tenure-btn py-3 rounded-xl text-sm font-semibold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition">9 Thn</button>
                     </div>
                 </div>
-
-                <!-- Profil Sales Person (Di sebelah Tempoh Pinjaman) -->
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <label class="relative group cursor-pointer shrink-0" title="Klik untuk tukar gambar sales person">
-                                <div class="w-12 h-12 rounded-full bg-white border-2 border-indigo-100 overflow-hidden flex items-center justify-center">
-                                    <img id="salesAvatarPreview" src="" alt="Gambar Sales Person"
-                                        onerror="this.classList.add('hidden'); document.getElementById('salesAvatarFallback').classList.remove('hidden');"
-                                        class="w-full h-full object-cover hidden">
-                                    <svg id="salesAvatarFallback" class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                    </svg>
-                                </div>
-                                <span class="absolute -bottom-1 -right-1 bg-indigo-600 text-white text-[9px] font-semibold px-1.5 py-0.5 rounded-full shadow">
-                                    Foto
-                                </span>
-                                <input type="file" id="salesPhotoInput" accept="image/*" class="hidden">
-                            </label>
-                            <div class="min-w-0">
-                                <p class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">Perodua Sales Advisor</p>
-                                <p id="salesDisplayName" class="text-sm font-bold text-slate-900 truncate">Nama Sales Person</p>
-                                <p id="salesDisplayPhone" class="text-xs text-slate-500 truncate">01X-XXXXXXX</p>
-                            </div>
-                        </div>
-                        <button type="button" id="btnToggleSalesEdit"
-                            class="shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600 transition">
-                            Sunting
-                        </button>
-                    </div>
-
-                    <!-- Borang Sunting Nama, Telefon & URL Gambar Sales Person -->
-                    <div id="salesEditForm" class="hidden pt-2.5 border-t border-slate-200/80 space-y-2.5">
-                        <div>
-                            <label for="salesNameInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
-                                Nama Sales Person
-                            </label>
-                            <input type="text" id="salesNameInput" placeholder="Cth: Izy"
-                                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-indigo-500 outline-none transition">
-                        </div>
-                        <div>
-                            <label for="salesPhoneInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
-                                No. Telefon / WhatsApp
-                            </label>
-                            <input type="text" id="salesPhoneInput" placeholder="Cth: 012-3456789"
-                                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-indigo-500 outline-none transition">
-                        </div>
-                        <div>
-                            <label for="salesPhotoUrlInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
-                                URL Gambar (Pilihan)
-                            </label>
-                            <input type="text" id="salesPhotoUrlInput" placeholder="https://... atau sales.jpg"
-                                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-indigo-500 outline-none transition">
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- Garisan Pemisah -->
@@ -192,13 +142,71 @@
 
             <!-- Keputusan Kiraan Secara Langsung -->
             <div class="space-y-5">
-                <div class="text-center py-2">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                        Anggaran Ansuran Bulanan
-                    </p>
-                    <p id="monthlyResult" class="mt-1.5 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-                        RM 634 <span class="text-lg font-medium text-slate-500">/ bulan</span>
-                    </p>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                    <div class="sm:col-span-7 text-center sm:text-left py-1">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Anggaran Ansuran Bulanan
+                        </p>
+                        <p id="monthlyResult" class="mt-1 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                            RM 634 <span class="text-base font-medium text-slate-500">/ bulan</span>
+                        </p>
+                    </div>
+
+                    <!-- Profil Sales Person (Di Sebelah Anggaran Ansuran Bulanan) -->
+                    <div class="sm:col-span-5 rounded-xl border border-slate-200 bg-white p-3 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <label class="relative group cursor-pointer shrink-0" title="Klik untuk tukar gambar sales person">
+                                    <div class="w-11 h-11 rounded-full bg-slate-50 border-2 border-indigo-100 overflow-hidden flex items-center justify-center">
+                                        <img id="salesAvatarPreview" src="" alt="Gambar Sales Person"
+                                            onerror="this.classList.add('hidden'); document.getElementById('salesAvatarFallback').classList.remove('hidden');"
+                                            class="w-full h-full object-cover hidden">
+                                        <svg id="salesAvatarFallback" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="absolute -bottom-1 -right-1 bg-indigo-600 text-white text-[8px] font-semibold px-1 py-0.5 rounded-full shadow">
+                                        Foto
+                                    </span>
+                                    <input type="file" id="salesPhotoInput" accept="image/*" class="hidden">
+                                </label>
+                                <div class="min-w-0">
+                                    <p class="text-[9px] font-semibold uppercase tracking-wider text-indigo-600">Sales Advisor</p>
+                                    <p id="salesDisplayName" class="text-xs sm:text-sm font-bold text-slate-900 truncate">Nama Sales Person</p>
+                                    <p id="salesDisplayPhone" class="text-[11px] text-slate-500 truncate">01X-XXXXXXX</p>
+                                </div>
+                            </div>
+                            <button type="button" id="btnToggleSalesEdit"
+                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:text-indigo-600 transition">
+                                Sunting
+                            </button>
+                        </div>
+
+                        <!-- Borang Sunting Nama, Telefon & URL Gambar Sales Person -->
+                        <div id="salesEditForm" class="hidden pt-2 border-t border-slate-100 space-y-2">
+                            <div>
+                                <label for="salesNameInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                                    Nama Sales Person
+                                </label>
+                                <input type="text" id="salesNameInput" placeholder="Cth: Izy"
+                                    class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label for="salesPhoneInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                                    No. Telefon / WhatsApp
+                                </label>
+                                <input type="text" id="salesPhoneInput" placeholder="Cth: 012-3456789"
+                                    class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label for="salesPhotoUrlInput" class="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                                    URL Gambar (Pilihan)
+                                </label>
+                                <input type="text" id="salesPhotoUrlInput" placeholder="https://... atau sales.jpg"
+                                    class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 outline-none transition">
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 3 Baris Ringkasan -->
@@ -226,8 +234,9 @@
                     class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm transition active:scale-[0.99] shadow-sm">
                     Salin ke WhatsApp
                 </button>
-            </div>
-        </section>
+            </section>
+
+        </div>
 
         <!-- Nota Ringkas -->
         <p class="text-center text-xs text-slate-400">
@@ -363,6 +372,7 @@
         const depositInput = document.getElementById('deposit');
         const interestInput = document.getElementById('interestRate');
         const btnDeposit10 = document.getElementById('btnDeposit10');
+        const depositPercentLabel = document.getElementById('depositPercentLabel');
         const tenureButtons = document.querySelectorAll('.tenure-btn');
         const monthlyResult = document.getElementById('monthlyResult');
         const netPriceResult = document.getElementById('netPriceResult');
@@ -534,11 +544,11 @@
         function renderVariants() {
             const model = MODELS.find(m => m.id === selectedModelId);
             if (!model) {
-                variantSection.classList.add('hidden');
+                if (variantSection) variantSection.classList.add('hidden');
                 return;
             }
-            variantSection.classList.remove('hidden');
-            variantModelName.textContent = `(${model.name})`;
+            if (variantSection) variantSection.classList.remove('hidden');
+            if (variantModelName) variantModelName.textContent = `(${model.name})`;
 
             variantButtons.innerHTML = model.variants.map((v, idx) => {
                 const active = idx === selectedVariantIndex;
@@ -578,6 +588,11 @@
             const totalInterest = loanAmount * (rate / 100) * selectedYears;
             const totalPayable = loanAmount + totalInterest;
             const monthly = totalPayable / (selectedYears * 12);
+
+            if (depositPercentLabel) {
+                const pct = netPrice > 0 ? (deposit / netPrice) * 100 : 0;
+                depositPercentLabel.textContent = `${pct.toFixed(0)}%`;
+            }
 
             monthlyResult.innerHTML = `${formatRM(monthly, 0)} <span class="text-lg font-medium text-slate-500">/ bulan</span>`;
             netPriceResult.textContent = formatRM(netPrice);
